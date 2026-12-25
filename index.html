@@ -6,61 +6,6 @@
 <title>Lux Elite Training: The Reset</title>
 <meta name="description" content="Private HIT coaching for busy professionals in Luxembourg. One focused weekly session, weekly coaching, and direct WhatsApp accountability with Derek Rue.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a0a0c'/%3E%3Cpath d='M18 48V16h8v25h20v7H18Z' fill='%23c9a84c'/%3E%3C/svg%3E">
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window,document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1791413928969393');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1791413928969393&ev=PageView&noscript=1"/></noscript>
-<!-- End Meta Pixel Code -->
-
-<!-- Lux Elite conversion events -->
-<script>
-(function () {
-  function ready(fn) {
-    document.readyState !== 'loading'
-      ? fn()
-      : document.addEventListener('DOMContentLoaded', fn);
-  }
-
-  ready(function () {
-
-    /* InitiateCheckout - any Stripe checkout link, including the ones
-       rendered into the thank-you pane after the quiz. */
-    document.addEventListener('click', function (e) {
-      var a = e.target && e.target.closest
-        ? e.target.closest('a[href*="buy.stripe.com"]')
-        : null;
-      if (!a || typeof fbq !== 'function') return;
-      var value = a.href.indexOf('bJe9AT') > -1 ? 149 : 249;
-      fbq('track', 'InitiateCheckout', { value: value, currency: 'EUR' });
-    }, true);
-
-    /* Lead - the thank-you pane (.ty-pane) only renders after Formspree
-       returns res.ok, so watching for it equals a confirmed submission.
-       Purely additive: does not touch submitQuiz(). */
-    var pane = document.getElementById('quizPane');
-    if (!pane) return;
-    var fired = false;
-    new MutationObserver(function () {
-      if (fired || !pane.querySelector('.ty-pane')) return;
-      fired = true;
-      if (typeof fbq === 'function') fbq('track', 'Lead');
-    }).observe(pane, { childList: true, subtree: true });
-
-  });
-})();
-</script>
-<!-- End Lux Elite conversion events -->
 <style>
 
   :root {
